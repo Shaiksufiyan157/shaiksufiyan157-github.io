@@ -1,0 +1,495 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Shaik Sufiyan, GenAI Engineer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Portfolio of Shaik Sufiyan, a GenAI engineer who builds RAG assistants and multi-agent travel planning systems. Shows projects with measured latency, token cost and relevancy results, a skills list, education and contact details. Other names: personal site, résumé page, AI engineer portfolio.">
+<style>
+/* Layout: single column, 1120px max. Hero copy with a retrieval pipeline strip.
+   Project cards are the main reading surface; numbers come from the resume. */
+:root {
+  --bg: #F2F3F6;
+  --surface: #FFFFFF;
+  --ink: #15171C;
+  --muted: #5B6070;
+  --line: #D9DCE4;
+  --accent: #2F4BDB;
+  --accent-ink: #FFFFFF;
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --body: "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1218;
+    --surface: #171B24;
+    --ink: #E8EAF0;
+    --muted: #9AA1B2;
+    --line: #2A2F3B;
+    --accent: #8EA2FF;
+    --accent-ink: #0F1218;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1218;
+  --surface: #171B24;
+  --ink: #E8EAF0;
+  --muted: #9AA1B2;
+  --line: #2A2F3B;
+  --accent: #8EA2FF;
+  --accent-ink: #0F1218;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--bg);
+}
+img { max-width: 100%; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; }
+
+/* Header */
+.bar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.bar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 14px;
+  flex-wrap: wrap;
+}
+.mark {
+  font: 700 15px var(--display);
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.bar nav { display: flex; gap: 20px; flex-wrap: wrap; }
+.bar nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+.bar nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding-block: 72px 56px; }
+.avatar {
+  display: block;
+  width: 112px;
+  height: 112px;
+  max-width: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  margin: 0 0 24px;
+}
+.eyebrow {
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+h1 {
+  font: 600 clamp(2.4rem, 6vw, 4.2rem)/1.02 var(--display);
+  letter-spacing: -0.025em;
+  margin: 0 0 22px;
+  text-wrap: balance;
+  max-width: 16ch;
+}
+.lede { font-size: 18px; color: var(--muted); max-width: 62ch; margin: 0 0 28px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+.btn {
+  display: inline-block;
+  padding: 11px 18px;
+  border-radius: 6px;
+  font: 500 15px var(--body);
+  text-decoration: none;
+  border: 1px solid var(--accent);
+}
+.btn.solid { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { color: var(--ink); border-color: var(--line); background: var(--surface); }
+
+.pipe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+.stage {
+  font: 500 13px/1 var(--mono);
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 6px;
+  color: var(--ink);
+}
+.stage.hot { border-color: var(--accent); color: var(--accent); }
+.arrow { color: var(--muted); font-family: var(--mono); font-size: 13px; }
+.caption { font: 400 13px/1.5 var(--mono); color: var(--muted); margin: 0 0 40px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.stat { background: var(--surface); padding: 22px; min-width: 0; }
+.stat strong {
+  display: block;
+  font: 600 2rem/1.1 var(--display);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.stat span { font-size: 14px; color: var(--muted); }
+
+/* Sections */
+section.block { padding-block: 64px; border-top: 1px solid var(--line); }
+.label { font: 500 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+h2 { font: 600 2rem/1.15 var(--display); letter-spacing: -0.02em; margin: 0 0 28px; text-wrap: balance; }
+h3 { font: 600 1.3rem/1.25 var(--display); margin: 0 0 6px; }
+.about p { max-width: 66ch; margin: 0 0 16px; }
+
+/* Projects */
+.projects { display: grid; gap: 20px; }
+.project {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.project .sub { color: var(--muted); font-size: 15px; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span {
+  font: 500 12px/1 var(--mono);
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.project ul { margin: 0; padding-left: 20px; }
+.project li { margin-bottom: 6px; }
+.project li::marker { color: var(--accent); }
+.project .links a { font-size: 14px; margin-right: 16px; }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.skill-group {
+  border-top: 2px solid var(--accent);
+  padding-top: 14px;
+  min-width: 0;
+}
+.skill-group p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* Education and achievements */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.two ul { margin: 0; padding-left: 20px; }
+.two li { margin-bottom: 10px; }
+.two li::marker { color: var(--accent); }
+.two p { margin: 0 0 4px; }
+.muted { color: var(--muted); }
+
+/* Contact */
+.contact-big {
+  font: 600 clamp(1.6rem, 4vw, 2.6rem)/1.15 var(--display);
+  letter-spacing: -0.02em;
+  margin: 0 0 24px;
+  text-wrap: balance;
+}
+.copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.copy-row code {
+  font: 500 15px var(--mono);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.copy-row button {
+  font: 500 14px var(--body);
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.links-row { display: flex; flex-wrap: wrap; gap: 20px; font-size: 15px; }
+
+footer {
+  border-top: 1px solid var(--line);
+  padding-block: 24px 32px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .stats { grid-template-columns: 1fr; }
+  .two { grid-template-columns: 1fr; gap: 32px; }
+  .project { padding: 20px; }
+  section.block { padding-block: 48px; }
+  .hero { padding-block: 48px 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">Shaik Sufiyan</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="avatar" src="avatar.jpg" alt="Photo of Shaik Sufiyan" width="112" height="112">
+      <p class="eyebrow">GenAI engineer · RAG · Agentic systems</p>
+      <h1 id="hero-title">I build retrieval systems that answer with evidence.</h1>
+      <p class="lede">
+        I'm a Computer Science and Design graduate building RAG assistants and multi-agent workflows with
+        LangChain, LangGraph and Groq. Most of my effort goes into retrieval quality, token cost and latency,
+        and I measure each change with real evals.
+      </p>
+      <div class="ctas">
+        <a class="btn solid" href="#projects">See the projects</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+
+      <div class="pipe" aria-label="Retrieval pipeline">
+        <span class="stage">Chunk 1,000 / 150 overlap</span>
+        <span class="arrow">→</span>
+        <span class="stage">Embed</span>
+        <span class="arrow">→</span>
+        <span class="stage">Retrieve top-6</span>
+        <span class="arrow">→</span>
+        <span class="stage hot">Rerank</span>
+        <span class="arrow">→</span>
+        <span class="stage">Generate</span>
+      </div>
+      <p class="caption">The pipeline behind PAGEBRAIN and MEDI.AI. Chunk sizes and k are the values I used.</p>
+
+      <div class="stats">
+        <div class="stat">
+          <strong>+12.2%</strong>
+          <span>Contextual relevancy on DeepEval, 0.49 to 0.55, after adding hybrid search with reranking</span>
+        </div>
+        <div class="stat">
+          <strong>59–75%</strong>
+          <span>Fewer tokens per query after replacing a multi-call LLM scorer with Cohere Rerank</span>
+        </div>
+        <div class="stat">
+          <strong>62–66%</strong>
+          <span>Lower end-to-end latency, from about 6.3–7.2 seconds down to about 2.4 seconds</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block about" id="about" aria-labelledby="about-title">
+      <p class="label">About</p>
+      <h2 id="about-title">How I work</h2>
+      <p>
+        I work on the layer between a language model and the data it should answer from: chunking, embeddings,
+        hybrid search, reranking, agent orchestration and evaluation. I like problems where a change can be
+        measured in a score, a token count or a latency number.
+      </p>
+      <p>
+        My projects cover a medical question-answering assistant, a multi-agent travel planner and a
+        chat-with-any-webpage tool. Each one has a live trace or evaluation behind its claims.
+      </p>
+    </section>
+
+    <section class="block" id="projects" aria-labelledby="projects-title">
+      <p class="label">Projects</p>
+      <h2 id="projects-title">Selected work</h2>
+      <div class="projects">
+
+        <article class="project">
+          <div>
+            <h3>MEDI.AI</h3>
+            <p class="sub">Agentic RAG medical assistant</p>
+          </div>
+          <div class="chips">
+            <span>LangChain</span><span>Pinecone</span><span>Cohere Rerank</span><span>Groq</span>
+            <span>LangSmith</span><span>DeepEval</span><span>FastAPI</span>
+          </div>
+          <ul>
+            <li>Built dense-sparse hybrid search with reranking. Contextual relevancy rose from 0.49 to 0.55 (+12.2%).</li>
+            <li>Replaced a scorer that made 4 to 8 LLM calls per query with Cohere Rerank, cutting per-query tokens by 59% to 75%.</li>
+            <li>Merged two-stage retrieval into one reranking pass and one Groq generation call. Latency fell by 62% to 66%.</li>
+            <li>Traced token use, retrieval latency and cost per query in LangSmith to compare each iteration.</li>
+          </ul>
+          <p class="links"><a href="https://github.com/shaiksufiyan157" target="_blank" rel="noopener">Code on GitHub</a></p>
+        </article>
+
+        <article class="project">
+          <div>
+            <h3>TripMate AI</h3>
+            <p class="sub">Low-latency multi-agent travel planner</p>
+          </div>
+          <div class="chips">
+            <span>LangGraph</span><span>LangChain</span><span>FastAPI</span><span>Groq</span>
+            <span>PostgreSQL</span><span>Tavily</span><span>AviationStack</span><span>JavaScript</span>
+          </div>
+          <ul>
+            <li>Four agents (flight, hotel, itinerary and synthesis) produce a day-by-day itinerary in under 15 seconds.</li>
+            <li>Live flight and hotel data from AviationStack and Tavily, wired into custom multi-agent tool nodes.</li>
+            <li>PostgreSQL state checkpointing keeps multi-turn trip refinements grounded and stateful.</li>
+            <li>Async FastAPI backend with parallel tool execution and one-click PDF itinerary export.</li>
+          </ul>
+          <p class="links"><a href="https://github.com/shaiksufiyan157" target="_blank" rel="noopener">Code on GitHub</a></p>
+        </article>
+
+        <article class="project">
+          <div>
+            <h3>PAGEBRAIN</h3>
+            <p class="sub">Conversational Q&amp;A over any web URL</p>
+          </div>
+          <div class="chips">
+            <span>Python</span><span>LangChain</span><span>Hugging Face</span><span>ChromaDB</span>
+            <span>OpenRouter</span><span>Streamlit</span>
+          </div>
+          <ul>
+            <li>Indexes web pages with WebBaseLoader, recursive chunking (1,000 characters, 150 overlap) and Hugging Face embeddings.</li>
+            <li>Chroma similarity search returns the top 6 chunks per question.</li>
+            <li>Streamlit resource caching removes repeated scraping and embedding work.</li>
+            <li>Context-grounded prompts reduce hallucinated answers.</li>
+          </ul>
+          <p class="links"><a href="https://github.com/shaiksufiyan157" target="_blank" rel="noopener">Code on GitHub</a></p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="block" id="skills" aria-labelledby="skills-title">
+      <p class="label">Skills</p>
+      <h2 id="skills-title">Tools I use</h2>
+      <div class="skills">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <p>Python, C/C++, JavaScript, HTML, CSS</p>
+        </div>
+        <div class="skill-group">
+          <h3>GenAI and retrieval</h3>
+          <p>Agentic RAG, hybrid search, reranking, prompt engineering</p>
+        </div>
+        <div class="skill-group">
+          <h3>Frameworks and inference</h3>
+          <p>LangChain, LangGraph, LlamaIndex, Groq, Hugging Face, FastAPI</p>
+        </div>
+        <div class="skill-group">
+          <h3>Data stores</h3>
+          <p>Pinecone, ChromaDB, MongoDB, PostgreSQL</p>
+        </div>
+        <div class="skill-group">
+          <h3>Evaluation and tooling</h3>
+          <p>LangSmith, DeepEval, Streamlit, Gradio, Git, GitHub</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="education" aria-labelledby="edu-title">
+      <p class="label">Education and achievements</p>
+      <h2 id="edu-title">Background</h2>
+      <div class="two">
+        <div>
+          <h3>PDA College of Engineering</h3>
+          <p>Computer Science and Design, GPA 9.44</p>
+          <p class="muted">Kalaburagi, Karnataka · Jun 2022 to Jun 2026</p>
+        </div>
+        <ul>
+          <li>Rank 1 of 563 students on GeeksforGeeks at my institute.</li>
+          <li>Top 6.9% of active LeetCode users globally (2024).</li>
+          <li>Solved 450+ problems on LeetCode, 377+ on GeeksforGeeks and 88+ on CodeStudio.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="contact" aria-labelledby="contact-title">
+      <p class="label">Contact</p>
+      <h2 id="contact-title">Let's talk about retrieval, agents or evals.</h2>
+      <p class="contact-big">Open to GenAI and AI engineering roles.</p>
+
+      <div class="copy-row">
+        <code>shaiksufiyan157@gmail.com</code>
+        <button type="button" data-copy="shaiksufiyan157@gmail.com">Copy</button>
+      </div>
+      <div class="copy-row">
+        <code>+91-8105068157</code>
+        <button type="button" data-copy="+91-8105068157">Copy</button>
+      </div>
+
+      <div class="links-row">
+        <a href="https://linkedin.com/in/shaik-sufiyan-dev" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/shaiksufiyan157" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Shaik Sufiyan</div>
+</footer>
+
+<script>
+document.querySelectorAll("[data-copy]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var text = btn.getAttribute("data-copy");
+    var original = btn.textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      btn.textContent = "Copied";
+    }).catch(function () {
+      var row = btn.parentElement;
+      var range = document.createRange();
+      range.selectNodeContents(row.querySelector("code"));
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      btn.textContent = "Selected";
+    });
+    setTimeout(function () { btn.textContent = original; }, 1800);
+  });
+});
+</script>
+
+</body></html>
